@@ -1,144 +1,141 @@
 let words = [];
 let arranged = [];
-let timer;
+let timer = 20;
 let intrusiveSystem;
 
 function startStoreLevel() {
-  let sentence = levels[currentLevel].sentence.split(" ");
+  let correctSentence = levels[currentLevel].sentence.split(" ");
 
-  words = shuffle([...sentence], true);
+  // Add confusing words
+  let distractors = [
+    "maybe",
+    "oops",
+    "forgot",
+    "quickly",
+    "sorry",
+    "uh",
+    "actually",
+    "wait",
+  ];
+
+  // Mix correct words + distractors
+  let mixed = correctSentence.concat(shuffle(distractors).slice(0, 4));
+
+  words = [];
+
+  // Create floating word objects
+  for (let w of shuffle(mixed)) {
+    words.push({
+      text: w,
+      x: random(100, width - 100),
+      y: random(150, height - 150),
+      vx: random(-2, 2),
+      vy: random(-2, 2),
+    });
+  }
+
   arranged = [];
-
-  timer = levels[currentLevel].timeLimit;
+  timer = 20;
 
   intrusiveSystem = new IntrusiveSystem(levels[currentLevel].intrusiveRate);
 }
 
 function drawStore() {
-  drawStoreBackground();
-  // TIMER COUNTDOWN
+  background("#fff3e6");
+
+  // TIMER
+  fill(0);
+  textSize(20);
+  textAlign(LEFT);
+  text("Time: " + timer, 20, 30);
+
   if (frameCount % 60 === 0 && timer > 0) {
     timer--;
   }
 
   if (timer <= 0) {
     gameState = "fail";
+    return;
   }
 
-  // CHECK WIN
-  if (words.length === 0 && timer > 0) {
-    gameState = "world";
-    currentLevel++;
+  // UPDATE & DRAW FLOATING WORDS
+  for (let w of words) {
+    // Move
+    w.x += w.vx;
+    w.y += w.vy;
 
-    if (currentLevel >= levels.length) {
-      gameState = "success";
-    }
-  }
+    // Bounce off walls
+    if (w.x < 50 || w.x > width - 50) w.vx *= -1;
+    if (w.y < 100 || w.y > height - 100) w.vy *= -1;
 
-  drawCafeBackground();
-
-  fill(0);
-  textSize(16);
-  text("Time: " + timer, 20, 20);
-
-  for (let i = 0; i < words.length; i++) {
+    // Draw word box
     fill("#d0f4ff");
-    rect(50 + i * 90, 200, 80, 40, 5);
+    rect(w.x - 40, w.y - 20, 80, 40, 8);
+
     fill(0);
     textAlign(CENTER, CENTER);
-    text(words[i], 90 + i * 90, 220);
+    textSize(14);
+    text(w.text, w.x, w.y);
   }
 
-  for (let i = 0; i < arranged.length; i++) {
-    fill("#baffc9");
-    rect(50 + i * 90, 300, 80, 40, 5);
-    fill(0);
-    text(arranged[i], 90 + i * 90, 320);
+  // DRAW ARRANGED SENTENCE AREA
+  fill("#baffc9");
+  rect(50, height - 100, width - 100, 60, 10);
+
+  fill(0);
+  textAlign(LEFT, CENTER);
+  textSize(16);
+
+  let sentenceString = arranged.join(" ");
+  text(sentenceString, 60, height - 70);
+
+  // CHECK WIN CONDITION
+  if (arranged.join(" ") === levels[currentLevel].sentence) {
+    gameState = "world";
   }
 
   intrusiveSystem.update();
   intrusiveSystem.display();
 }
 
-function drawCafeBackground() {
-  // Wall
-  background("#ffe8d6");
-
-  // Floor
-  fill("#e0c097");
-  rect(0, height - 150, width, 150);
-
-  // Counter
-  fill("#8d6e63");
-  rect(0, height - 220, width, 70);
-
-  // Menu Board
-  fill("#3e2723");
-  rect(width / 2 - 150, 40, 300, 120);
-
-  fill("#ffffff");
-  textAlign(CENTER);
-  textSize(14);
-  text("MENU", width / 2, 70);
-  text("Latte", width / 2, 95);
-  text("Cappuccino", width / 2, 115);
-  text("Tea", width / 2, 135);
-
-  // Coffee Cup on Counter
-  drawCoffeeCup(width / 2, height - 250);
-
-  // Ceiling Lights
-  drawLights();
-}
-
-function drawCoffeeCup(x, y) {
-  push();
-  translate(x, y);
-
-  // Cup body
-  fill("#ffffff");
-  rect(-15, -20, 30, 30, 5);
-
-  // Handle
-  noFill();
-  stroke("#ffffff");
-  strokeWeight(4);
-  arc(18, -5, 20, 20, -PI / 2, PI / 2);
-
-  // Coffee
-  noStroke();
-  fill("#6f4e37");
-  rect(-12, -18, 24, 8);
-
-  pop();
-}
-
-function drawLights() {
-  for (let i = 100; i < width; i += 200) {
-    fill("#fff8dc");
-    ellipse(i, 20, 30, 30);
-
-    // light glow
-    fill(255, 255, 200, 100);
-    ellipse(i, 20, 60, 60);
-  }
-}
-
 function mousePressed() {
   if (gameState === "store") {
-    for (let i = 0; i < words.length; i++) {
+    for (let i = words.length - 1; i >= 0; i--) {
+      let w = words[i];
+
       if (
-        mouseX > 50 + i * 90 &&
-        mouseX < 130 + i * 90 &&
-        mouseY > 200 &&
-        mouseY < 240
+        mouseX > w.x - 40 &&
+        mouseX < w.x + 40 &&
+        mouseY > w.y - 20 &&
+        mouseY < w.y + 20
       ) {
-        arranged.push(words[i]);
+        arranged.push(w.text);
         words.splice(i, 1);
         break;
       }
     }
 
-    intrusiveSystem.handleClick(mouseX, mouseY);
+    if (intrusiveSystem) {
+      intrusiveSystem.handleClick(mouseX, mouseY);
+    }
+  }
+
+  // WORLD CLICK
+  if (gameState === "world") {
+    for (let i = 0; i < buildings.length; i++) {
+      let b = buildings[i];
+
+      if (
+        mouseX > b.x - 10 &&
+        mouseX < b.x + b.w + 10 &&
+        mouseY > b.y - 40 &&
+        mouseY < b.y + b.h
+      ) {
+        currentLevel = i;
+        startStoreLevel();
+        gameState = "store";
+        return;
+      }
+    }
   }
 }

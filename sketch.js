@@ -1,9 +1,16 @@
 let player;
+let bgImg;
 
 function setup() {
   createCanvas(800, 600);
   player = new Player();
-  textFont("Patrick Hand"); // 👈 ADD THIS
+  textFont("Patrick Hand");
+}
+function preload() {
+  bgImg = loadImage("assets/worldbackground.png"); // your background image
+  for (let lvl of levels) {
+    levelBackgrounds.push(loadImage(lvl.bgImg));
+  }
 }
 
 function draw() {
@@ -16,19 +23,30 @@ function draw() {
     player.move();
     player.display();
     checkBuildingEntry(player);
+    fill(0);
+    textSize(16);
+    textAlign(LEFT, TOP);
+    text(`X: ${Math.floor(player.x)}  Y: ${Math.floor(player.y)}`, 10, 10);
+
+    // Show Press ENTER if near building
+    if (player.nearBuilding) {
+      fill(0);
+      textAlign(CENTER);
+      textSize(18);
+      text("Press ENTER", width / 2, height - 40);
+    }
   } else if (gameState === "store") {
     drawStore();
-  } else if (gameState === "fail") {
-    drawFailScreen();
-  } else if (gameState === "success") {
-    drawSuccessScreen();
   }
 }
 
 function keyPressed() {
+  // Start screen
   if (gameState === "start" && key === " ") {
     gameState = "characterSelect";
-  } else if (gameState === "characterSelect") {
+  }
+  // Character select
+  else if (gameState === "characterSelect") {
     if (key === "1") {
       selectedCharacter = "boy";
       player.setCharacter("boy");
@@ -43,16 +61,14 @@ function keyPressed() {
       selectedCharacter = "unisex";
       player.setCharacter("unisex");
       gameState = "world";
-
-      if (gameState === "fail" && key === " ") {
-        gameState = "characterSelect";
-        currentLevel = 0;
-      }
-
-      if (gameState === "success" && key === " ") {
-        gameState = "start";
-        currentLevel = 0;
-      }
+    }
+  }
+  // World: enter building
+  else if (gameState === "world" && keyCode === ENTER) {
+    if (player.nearBuilding) {
+      currentLevel = buildings.indexOf(player.nearBuilding);
+      startStoreLevel();
+      gameState = "store";
     }
   }
 }
