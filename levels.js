@@ -5,7 +5,7 @@ let levels = [
     intrusiveRate: 300,
     timeLimit: 45,
     question: "What size do you need?",
-    bgImg: "assets/test1.png",
+    bgImg: "assets/clothingStore.png",
   },
   {
     name: "Pixel Pages",
@@ -13,7 +13,7 @@ let levels = [
     intrusiveRate: 220,
     timeLimit: 40,
     question: "Which genre are you interested in?",
-    bgImg: "assets/test2.png",
+    bgImg: "assets/bookStore.png",
   },
   {
     name: "Bloom & Pixel",
@@ -21,7 +21,7 @@ let levels = [
     intrusiveRate: 180,
     timeLimit: 35,
     question: "What are you looking for today?",
-    bgImg: "assets/test3.png",
+    bgImg: "assets/flowerStore.png",
   },
   {
     name: "Pixel Coffee",
@@ -29,6 +29,6 @@ let levels = [
     intrusiveRate: 150,
     timeLimit: 30,
     question: "What drink would you like to order??",
-    bgImg: "cameracafe.png",
+    bgImg: "assets/coffeeStore.png",
   },
 ];

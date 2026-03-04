@@ -41,7 +41,14 @@ function startStoreLevel() {
 }
 
 function drawStore() {
-  background("#fff3e6");
+  if (levelBackgrounds[currentLevel]) {
+    image(levelBackgrounds[currentLevel], 0, 0, width, height);
+  } else {
+    background("#fff3e6"); // fallback color
+  }
+
+  // Show the question at the top
+  drawSpeechBubble(width / 2, 150, levels[currentLevel].question);
 
   // TIMER
   fill(0);
@@ -53,22 +60,14 @@ function drawStore() {
     timer--;
   }
 
-  if (timer <= 0) {
-    gameState = "fail";
-    return;
-  }
-
   // UPDATE & DRAW FLOATING WORDS
   for (let w of words) {
-    // Move
     w.x += w.vx;
     w.y += w.vy;
 
-    // Bounce off walls
     if (w.x < 50 || w.x > width - 50) w.vx *= -1;
     if (w.y < 100 || w.y > height - 100) w.vy *= -1;
 
-    // Draw word box
     fill("#d0f4ff");
     rect(w.x - 40, w.y - 20, 80, 40, 8);
 
@@ -91,7 +90,12 @@ function drawStore() {
 
   // CHECK WIN CONDITION
   if (arranged.join(" ") === levels[currentLevel].sentence) {
-    gameState = "world";
+    gameState = "world"; // return to world when complete
+  }
+
+  // If time runs out
+  if (timer <= 0) {
+    gameState = "fail"; // go to your fail screen
   }
 
   intrusiveSystem.update();
@@ -99,19 +103,52 @@ function drawStore() {
 }
 
 function mousePressed() {
+  // ⭐ CLOSE INSTRUCTIONS POPUP (ADD THIS FIRST)
+  if (gameState === "world" && showInstructions) {
+    let xLeft = width / 2 + 210;
+    let xRight = xLeft + 30;
+    let yTop = height / 2 - 140;
+    let yBottom = yTop + 30;
+
+    if (
+      mouseX > xLeft &&
+      mouseX < xRight &&
+      mouseY > yTop &&
+      mouseY < yBottom
+    ) {
+      showInstructions = false;
+      return; // IMPORTANT: stop here so nothing else runs
+    }
+  }
+
   if (gameState === "store") {
+    let clickedWord = null;
+
+    // Detect clicked word
     for (let i = words.length - 1; i >= 0; i--) {
       let w = words[i];
-
       if (
         mouseX > w.x - 40 &&
         mouseX < w.x + 40 &&
         mouseY > w.y - 20 &&
         mouseY < w.y + 20
       ) {
-        arranged.push(w.text);
-        words.splice(i, 1);
+        clickedWord = w.text;
         break;
+      }
+    }
+
+    if (clickedWord !== null) {
+      let expectedWord =
+        levels[currentLevel].sentence.split(" ")[arranged.length];
+
+      if (clickedWord === expectedWord) {
+        // Correct word, add to arranged
+        arranged.push(clickedWord);
+        words = words.filter((w) => w.text !== clickedWord);
+      } else {
+        // Wrong word clicked, go to fail screen
+        gameState = "fail";
       }
     }
 
@@ -119,23 +156,26 @@ function mousePressed() {
       intrusiveSystem.handleClick(mouseX, mouseY);
     }
   }
+}
 
-  // WORLD CLICK
-  if (gameState === "world") {
-    for (let i = 0; i < buildings.length; i++) {
-      let b = buildings[i];
+function drawSpeechBubble(x, y, message) {
+  push();
+  rectMode(CENTER);
+  textAlign(CENTER, CENTER);
+  textSize(16);
 
-      if (
-        mouseX > b.x - 10 &&
-        mouseX < b.x + b.w + 10 &&
-        mouseY > b.y - 40 &&
-        mouseY < b.y + b.h
-      ) {
-        currentLevel = i;
-        startStoreLevel();
-        gameState = "store";
-        return;
-      }
-    }
-  }
+  // Bubble shape
+  fill(255);
+  stroke(0);
+  strokeWeight(2);
+  rect(x, y - 20, textWidth(message) + 20, 60, 30);
+
+  // Triangle pointer
+  triangle(x - 10, y, x + 10, y, x, y + 20);
+
+  // Bubble text
+  noStroke();
+  fill(0);
+  text(message, x, y - 20);
+  pop();
 }
