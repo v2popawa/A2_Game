@@ -98,3 +98,13 @@ function drawInstructionsPopup() {
 
   pop();
 }
+
+function drawLevelSelect() {
+  background("#DEBE91");
+  // Draw the level select background based on the building
+  if (levelSelectBackgrounds[currentLevel]) {
+    image(levelSelectBackgrounds[currentLevel], 0, 0, width, height);
+  } else {
+    background("#fff3e6"); // fallback color
+  }
+}
