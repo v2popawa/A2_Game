@@ -7,15 +7,15 @@ let tryagainimg;
 let playerImages = [];
 let showInstructions = true;
 let levelSelectBackgrounds = [];
+let lockImg;
 
 function setup() {
   noStroke();
   let cnv = createCanvas(800, 600);
   cnv.position((windowWidth - width) / 2, (windowHeight - height) / 2);
+  player = new Player();
+  textFont("Patrick Hand");
 }
-
-player = new Player();
-textFont("Patrick Hand");
 
 function preload() {
   // Load level-specific backgrounds
@@ -35,6 +35,8 @@ function preload() {
   levelSelectBackgrounds.push(loadImage("assets/booklevels.png"));
   levelSelectBackgrounds.push(loadImage("assets/flowerlevels.png"));
   levelSelectBackgrounds.push(loadImage("assets/coffeelevels.png"));
+
+  lockImg = loadImage("assets/pixel_lock.png");
 }
 
 function draw() {

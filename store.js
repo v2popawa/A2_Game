@@ -4,9 +4,9 @@ let timer = 20;
 let intrusiveSystem;
 
 let sublevelRects = [
-  { x1: 140, x2: 330, y1: 250, y2: 460 },
-  { x1: 340, x2: 530, y1: 250, y2: 460 },
-  { x1: 540, x2: 730, y1: 250, y2: 460 },
+  { x1: 130, x2: 280, y1: 230, y2: 400 },
+  { x1: 325, x2: 475, y1: 230, y2: 400 },
+  { x1: 520, x2: 670, y1: 230, y2: 400 },
 ];
 
 // ------------------
@@ -171,6 +171,8 @@ function drawStore() {
     intrusiveSystem.update();
     intrusiveSystem.display();
   }
+
+  drawExitButton();
 }
 
 // ------------------
@@ -191,6 +193,23 @@ function mousePressed() {
       mouseY < yBottom
     ) {
       showInstructions = false;
+      return;
+    }
+  }
+
+  // STORE EXIT BUTTON
+  if (gameState === "store") {
+    let btnSize = 50;
+    let x = width - btnSize - 40;
+    let y = 20;
+
+    if (
+      mouseX > x &&
+      mouseX < x + btnSize &&
+      mouseY > y &&
+      mouseY < y + btnSize
+    ) {
+      gameState = "levelSelect"; // goes back to level screen
       return;
     }
   }
@@ -227,24 +246,45 @@ function mousePressed() {
   }
 
   if (gameState === "levelSelect") {
-    // Sublevel clicks (example, adjust per sublevel)
     for (let i = 0; i < sublevelRects.length; i++) {
       let rect = sublevelRects[i];
+
       if (
         mouseX > rect.x1 &&
         mouseX < rect.x2 &&
         mouseY > rect.y1 &&
         mouseY < rect.y2
       ) {
-        currentSubLevel = i;
-        startStoreLevel();
-        gameState = "store";
+        if (i <= buildingProgress[currentLevel]) {
+          currentSubLevel = i;
+          startStoreLevel();
+          gameState = "store";
+        }
+
         return;
       }
     }
 
-    // Back button click
-    if (mouseX > 66 && mouseX < 210 && mouseY > 608 && mouseY < 660) {
+    // Back button
+    if (mouseX > 58 && mouseX < 182 && mouseY > 530 && mouseY < 575) {
+      gameState = "world";
+    }
+  }
+  // -------------------------
+  // FAIL SCREEN BUTTON
+  // -------------------------
+  if (gameState === "fail") {
+    let btnW = 220;
+    let btnH = 60;
+    let btnX = width / 2;
+    let btnY = height - 120;
+
+    if (
+      mouseX > btnX - btnW / 2 &&
+      mouseX < btnX + btnW / 2 &&
+      mouseY > btnY - btnH / 2 &&
+      mouseY < btnY + btnH / 2
+    ) {
       gameState = "world";
       return;
     }
@@ -284,6 +324,35 @@ function drawSpeechBubble(x, y, message) {
   // Text
   fill(0);
   text(message, x, bubbleY);
+
+  pop();
+}
+function drawExitButton() {
+  push();
+
+  rectMode(CORNER);
+
+  let btnSize = 50;
+
+  // POSITION OF BUTTON (change these to move it)
+  let x = width - btnSize - 40;
+  let y = 20;
+
+  // red square
+  fill("#ff4d4d");
+  stroke(0);
+  strokeWeight(2);
+  rect(x, y, btnSize, btnSize, 8);
+
+  // white X
+  stroke(255); // THIS WAS MISSING
+  strokeWeight(4);
+
+  let padding = 12;
+
+  line(x + padding, y + padding, x + btnSize - padding, y + btnSize - padding);
+
+  line(x + btnSize - padding, y + padding, x + padding, y + btnSize - padding);
 
   pop();
 }
