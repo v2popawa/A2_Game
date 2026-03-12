@@ -80,9 +80,9 @@ function drawInstructionsPopup() {
   textSize(16);
   text(
     "• Use arrow keys to move\n\n" +
-      "• Stand at a building door\n" +
-      "• Press ENTER to enter\n\n" +
-      "• Click words in the correct order\n" +
+      "• Start at the building door to start the game\n" +
+      "• Press ENTER key to begin\n\n" +
+      "• Complete the sentence by clicking the words in the right order\n" +
       "• If you click wrong or time runs out,\n  you must try again!",
     width / 2,
     height / 2 - 50,
@@ -94,7 +94,7 @@ function drawInstructionsPopup() {
 
   fill(255);
   textSize(18);
-  text("X", width / 2 + 225, height / 2 - 133);
+  text("X", width / 2 + 225, height / 2 - 138);
 
   pop();
 }

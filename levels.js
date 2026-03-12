@@ -4,8 +4,8 @@ let levels = [
     bgImg: "assets/clothingStore.png",
     subLevels: [
       {
-        sentence: "Do you have thick black UV sunglasses", // level 1 sunglasses
-        question: "Welcome, do you need help finding cool sunglasses?",
+        sentence: "Do you have black sunglasses", // level 1 sunglasses
+        question: "Welcome, what would you like?",
         intrusiveRate: 300,
         timeLimit: 45,
         distractors: 3,
@@ -60,7 +60,7 @@ let levels = [
     bgImg: "assets/flowerStore.png",
     subLevels: [
       {
-        sentence: "Can I get pink roses", // roses
+        sentence: "Can I get roses", // roses
         question: "What flowers would you like?",
         intrusiveRate: 300,
         timeLimit: 45,

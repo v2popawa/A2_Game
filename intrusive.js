@@ -9,7 +9,7 @@ class IntrusiveSystem {
       this.thoughts.push({
         text: random([
           "You're too slow.",
-          "They think you're awkward.",
+          "Hurry up",
           "Why did you say that?",
           "Did you forget something?",
           "You're messing up.",
