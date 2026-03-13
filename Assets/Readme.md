@@ -81,10 +81,13 @@ Added Return Home Button and X Exit Button: Playtesters told us about feeling "s
 
 A red X exit button was added on the right top of the in-store, allowing players to exit a level and return to the level select screen at any time without having to fail or complete the level.
 
-Post-Showcase: Two planned improvements
+Post-Showcase: Planned improvements
 
-- A visual indication that you win a level
-- Use wasd key instead of the arrow keys
+- A visual indication that you win a level.
+- Use wasd key instead of the arrow keys.
+- Do more research on schizophrenia on how exactly we can improve in our game make it more obvious.
+- Improve the cognitive perspective like adding constraints on the houses or having a clear path the player can use to walk on.
+- Make instructions more clear when playing the game and have instructions tab open when needed.
 
 ## Assets
 
@@ -96,5 +99,64 @@ Custom Pixel Art Assets (backgrounds, character sprites, store images, lock icon
 
 ## References
 
-Alphabetical full reference list connected to the in-programming or in-text description citations in ACM reference format
-Any additional relevant sources (for example, disability research not directly referenced in the description) can be included Alphabetically bottom under the in -programmed citations
+[1] Adobe. 2026. Illustration of 4 buildings in a street in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[2] Adobe. 2026. Illustration of a boy character in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[3] Adobe. 2026. Illustration of a cafe in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[4] Adobe. 2026. Illustration of a choose your characters screen in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[5] Adobe. 2026. Illustration of a flower store in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[6] Adobe. 2026. Illustration of a girl character in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[7] Adobe. 2026. Illustration of a hat, teddy bear and a shirt in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[8] Adobe. 2026. Illustration of a levels screen in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[9] Adobe. 2026. Illustration of a lock in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[10] Adobe. 2026. Illustration of a non-binary character in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[11] Adobe. 2026. Illustration of a rose flower, a sunflower and a bouquet of assorted flowers in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[12] Adobe. 2026. Illustration of a strawberry shortcake, a coffee and a croissant in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[13] Adobe. 2026. Illustration of a “You have failed” screen in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[14] Adobe. 2026. Illustration of clothing in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[15] Adobe. 2026. Illustration of the “Pixelated Thoughts” home screen in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[16] Adobe. 2026. Illustration of the interior of a book store in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[17] Adobe. 2026. Illustration of the interior of a clothing store in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[18] Adobe. 2026. Illustration of the interior of a coffee store in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[19] Adobe. 2026. Illustration of the interior of a coffee store in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[20] Adobe. 2026. Illustration of the interior of a flower store in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[21] Adobe. 2026. Illustration of a bookstore in pixel art. Generated with Adobe Firefly (Gemini 3 w/ Nano Banana Pro). https://firefly.adobe.com/generate/image
+
+[22] American Psychiatric Association. 2023. What Is Schizophrenia? Retrieved from https://www.psychiatry.org/patients-families/schizophrenia/what-is-schizophrenia
+
+[23] Cleveland Clinic. 2023. Auditory Hallucinations: Causes, Symptoms, Types & Treatment. Retrieved from https://my.clevelandclinic.org/health/symptoms/23233-auditory-hallucinations
+
+[24] Cleveland Clinic. 2023. Schizophrenia. Retrieved from https://my.clevelandclinic.org/health/diseases/4568-schizophrenia
+
+[25] De Jaegere, E., van Heeringen, K., Emmery, P., Mommerency, G., and Portzky, G. 2024. Effects of a Serious Game for Adolescent Mental Health on Cognitive Vulnerability: Pilot Usability Study. JMIR Serious Games 12 (May 2024), e47513. DOI:https://doi.org/10.2196/47513
+
+[26] Mayo Clinic. 2024. Schizophrenia – Symptoms and Causes. Retrieved from https://www.mayoclinic.org/diseases-conditions/schizophrenia/symptoms-causes/syc-20354443
+
+[27] Norwegian Research Information Repository (NVA/Sikt). [Record details unavailable — page requires JavaScript to load]. Retrieved from https://nva.sikt.no/registration/0198cc6507d4-c853a1b3-014e-41c3-93fe-f015f7e57556
+
+[28] Owen, P.R. 2012. Portrayals of Schizophrenia by Entertainment Media: A Content Analysis of Contemporary Movies. Psychiatric Services 63, 7 (July 2012), 655–659. DOI:https://doi.org/10.1176/appi.ps.201100371
+
+[29] WebMD. 2023. Hallucinations: Causes, Types, Diagnosis, Treatment. Retrieved from https://www.webmd.com/schizophrenia/what-are-hallucinations
+
+[30] Weittenhiller, L.P., Mikhail, M.E., Mote, J., Campellone, T.R., and Kring, A.M. 2021. What Gets in the Way of Social Engagement in Schizophrenia? World Journal of Psychiatry 11, 1 (January 2021), 13–26. DOI: https://doi.org/10.5498/wjp.v11.i1.13
+
+[31] World Health Organization. 2022. Schizophrenia. Retrieved from https://www.who.int/news-room/fact-sheets/detail/schizophrenia
